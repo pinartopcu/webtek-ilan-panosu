@@ -1,0 +1,49 @@
+:root {
+  --ton: 42; 
+  --ana: hsl(var(--ton) 60% 35%);
+  --acik: hsl(var(--ton) 40% 95%);
+  --metin: #222;
+  --zemin: #fff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: var(--metin);
+  background: var(--zemin);
+  line-height: 1.5;
+}
+
+header, main, footer {
+  padding: 1rem;
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+h1, h2 { color: var(--ana); }
+a { color: var(--ana); }
+nav a { margin-right: 1rem; }
+
+button {
+  background: var(--ana);
+  color: #fff;
+  border: 0;
+  padding: .5rem 1rem;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+
+#basvuru {
+  display: grid;
+  gap: .5rem;
+  max-width: 30rem;
+}
+
+#basvuru input:not([type="checkbox"]),
+#basvuru select { padding: .5rem; }
+
+.onay { display: flex; gap: .5rem; align-items: center; }
+
+footer { border-top: 1px solid var(--ana); margin-top: 2rem; }
