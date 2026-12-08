@@ -44,6 +44,19 @@ function ciz(liste) {
   else durum("veri", `${liste.length} ilan`);
 }
 
+// Seçili alana ve arama metnine göre listeyi süzer ve çizer.
+function uygula() {
+  if (ilanlar.length === 0) return; // veri gelmediyse hata iletisini bozma
+  const alan = $("#alan").value;
+  const metin = $("#arama").value.trim().toLocaleLowerCase("tr-TR");
+  const sonuc = ilanlar.filter((ilan) =>
+    (alan === "" || ilan.alan === alan) &&
+    (ilan.pozisyon.toLocaleLowerCase("tr-TR").includes(metin) ||
+     ilan.firma.toLocaleLowerCase("tr-TR").includes(metin))
+  );
+  ciz(sonuc);
+}
+
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -57,10 +70,13 @@ async function baslat() {
     // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak oku.
     ilanlar = await yanit.json();
 
-    ciz(ilanlar);
+    uygula();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
 }
+
+$("#alan").addEventListener("change", uygula);
+$("#arama").addEventListener("input", uygula);
 
 baslat();
