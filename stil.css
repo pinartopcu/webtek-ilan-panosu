@@ -63,3 +63,5 @@ footer { border-top: 1px solid var(--ana); margin-top: 2rem; }
   border-radius: .5rem;
   padding: 1rem;
 }
+#liste-sayisi { font-size: 1rem; font-weight: normal; margin-left: .5rem; }
+.kart .basvur { margin-top: .5rem; }

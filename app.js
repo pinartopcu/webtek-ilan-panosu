@@ -2,11 +2,37 @@
 // Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
 
 const ADRES = "ilanlar.json";
+const ANAHTAR = "basvuracaklarim";
 const $ = (secici) => document.querySelector(secici);
 
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+
+// Başvuracaklarım listesi: ilan id'lerinden oluşan dizi (örnek: [2, 7]).
+// localStorage boşsa ya da bozuksa boş liste ile başlanır.
+function listeOku() {
+  try {
+    const kayitli = JSON.parse(localStorage.getItem(ANAHTAR));
+    return Array.isArray(kayitli) ? kayitli : [];
+  } catch {
+    return [];
+  }
+}
+
+let liste = listeOku();
+
+function listeKaydet() {
+  localStorage.setItem(ANAHTAR, JSON.stringify(liste));
+}
+
+function sayacGuncelle() {
+  $("#liste-sayisi").textContent = "Başvuracaklarım: " + liste.length;
+}
+
+function dugmeYazisi(id) {
+  return liste.includes(id) ? "Listemden çıkar" : "Listeme ekle";
+}
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -33,7 +59,12 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.textContent = dugmeYazisi(ilan.id);
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -79,4 +110,21 @@ async function baslat() {
 $("#alan").addEventListener("change", uygula);
 $("#arama").addEventListener("input", uygula);
 
+// Olay delegasyonu: tek dinleyici #ilanlar üzerinde, tıklanan .basvur düğmesini yakalar.
+$("#ilanlar").addEventListener("click", (olay) => {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return;
+
+  const id = Number(dugme.closest("li").dataset.id); // dataset metindir, sayıya çevir
+  if (liste.includes(id)) {
+    liste = liste.filter((x) => x !== id);
+  } else {
+    liste.push(id);
+  }
+  listeKaydet();
+  dugme.textContent = dugmeYazisi(id);
+  sayacGuncelle();
+});
+
+sayacGuncelle();
 baslat();
