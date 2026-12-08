@@ -1,6 +1,7 @@
 # Staj ve İş İlanı Panosu
 
 **Ad Soyad:** Pınar Topçu
+
 **Yayın adresi:** https://pinartopcu.github.io/webtek-ilan-panosu/
 
 Web Teknolojileri dersi dönem ödevi. Staj ve iş ilanlarını tek sayfada toplayan, ilanları süzebilen ve başvuru bırakılabilen bir sayfa. Yalnızca HTML, CSS ve JavaScript kullanıldı.
